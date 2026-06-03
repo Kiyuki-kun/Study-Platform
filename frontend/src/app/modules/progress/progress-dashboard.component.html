@@ -1,0 +1,115 @@
+<div class="container mt-4" *ngIf="!loading">
+  <!-- Header Stats -->
+  <div class="row mb-4">
+    <div class="col-md-3 mb-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Study Hours</h5>
+          <h2 class="text-primary">{{ progress.total_study_hours }}h</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Materials Viewed</h5>
+          <h2 class="text-info">{{ progress.total_materials_viewed }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Quizzes Completed</h5>
+          <h2 class="text-success">{{ progress.total_quizzes_taken }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-3">
+      <div class="card text-center">
+        <div class="card-body">
+          <h5 class="card-title">Pass Rate</h5>
+          <h2 class="text-warning">{{ progress.pass_rate | number:'1.0-0' }}%</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Streak -->
+  <div class="row mb-4">
+    <div class="col-md-12">
+      <div class="alert alert-info">
+        <h5>{{ getStreakMessage() }}</h5>
+        <p class="mb-0">Longest Streak: {{ progress.longest_streak_days }} days</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subject Progress -->
+  <div class="row mb-4">
+    <div class="col-md-6">
+      <h4 class="mb-3">Subject Progress</h4>
+      <div *ngFor="let subject of dashboard.subject_progress" class="mb-3">
+        <div class="d-flex justify-content-between mb-2">
+          <span>{{ subject.subject }}</span>
+          <span class="badge bg-primary">{{ subject.average_score | number:'1.0-0' }}%</span>
+        </div>
+        <div class="progress">
+          <div class="progress-bar" [style.width]="subject.average_score + '%'"></div>
+        </div>
+        <small class="text-muted">
+          {{ subject.quizzes_taken }} quizzes • {{ subject.materials_viewed }} materials
+        </small>
+      </div>
+    </div>
+
+    <!-- Achievements -->
+    <div class="col-md-6">
+      <h4 class="mb-3">Achievements</h4>
+      <div *ngIf="dashboard.achievements.length > 0">
+        <div *ngFor="let achievement of dashboard.achievements" class="mb-3 p-3 bg-light rounded">
+          <h6>🏆 {{ achievement.title }}</h6>
+          <p class="small mb-0">{{ achievement.description }}</p>
+          <small class="text-muted">{{ achievement.earned_at | date }}</small>
+        </div>
+      </div>
+      <div *ngIf="dashboard.achievements.length === 0" class="alert alert-secondary">
+        No achievements yet. Keep learning!
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activities -->
+  <div class="row">
+    <div class="col-md-12">
+      <h4 class="mb-3">Recent Activities</h4>
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Activity</th>
+              <th>Resource</th>
+              <th>Details</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let activity of dashboard.recent_activities">
+              <td>{{ activity.activity_display }}</td>
+              <td>{{ activity.resource_name }}</td>
+              <td>
+                <span *ngIf="activity.duration_minutes">{{ activity.duration_minutes }} min</span>
+                <span *ngIf="activity.score" class="badge bg-info ms-2">{{ activity.score }}%</span>
+              </td>
+              <td>{{ activity.timestamp | date:'short' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="loading" class="text-center mt-5">
+  <div class="spinner-border"></div>
+</div>

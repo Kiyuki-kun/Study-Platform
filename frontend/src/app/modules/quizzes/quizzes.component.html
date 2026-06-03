@@ -1,0 +1,43 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Available Quizzes</h2>
+
+  <div *ngIf="loading" class="text-center">
+    <div class="spinner-border"></div>
+  </div>
+
+  <div class="row" *ngIf="!loading">
+    <div class="col-md-6 mb-4" *ngFor="let quiz of quizzes">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ quiz.title }}</h5>
+          <p class="card-text">{{ quiz.description }}</p>
+          
+          <div class="mb-3">
+            <span class="badge bg-info">{{ quiz.subject }}</span>
+            <span class="badge bg-secondary ms-2">{{ quiz.total_points }} points</span>
+            <span class="badge bg-warning ms-2">{{ quiz.duration_minutes }} min</span>
+          </div>
+
+          <p class="small text-muted">
+            Author: {{ quiz.author_name }} | Pass Score: {{ quiz.passing_score }}%
+          </p>
+
+          <p class="small">
+            Attempts: <span class="badge bg-primary">{{ quiz.user_attempts }}/{{ quiz.max_attempts }}</span>
+          </p>
+
+          <div class="mt-3">
+            <button class="btn btn-primary w-100" (click)="startQuiz(quiz.id)"
+              [disabled]="quiz.user_attempts >= quiz.max_attempts">
+              {{ quiz.user_attempts >= quiz.max_attempts ? 'Max Attempts Reached' : 'Start Quiz' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading && quizzes.length === 0" class="alert alert-info">
+    No quizzes available.
+  </div>
+</div>

@@ -1,0 +1,68 @@
+.materials-container {
+  padding: 20px 0;
+}
+
+.search-bar {
+  margin-bottom: 30px;
+}
+
+.filter-section {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.material-card {
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.material-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.material-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.material-meta {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 10px;
+}
+
+.bookmark-btn {
+  transition: all 0.2s ease;
+}
+
+.bookmarked {
+  color: #ffc107;
+}
+
+.difficulty-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.difficulty-easy {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.difficulty-medium {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.difficulty-hard {
+  background-color: #f8d7da;
+  color: #721c24;
+}

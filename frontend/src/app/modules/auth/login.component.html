@@ -1,0 +1,42 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-body p-5">
+          <h1 class="text-center mb-4">Login</h1>
+          
+          <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control" formControlName="username"
+                [class.is-invalid]="submitted && f['username'].errors" />
+              <div *ngIf="submitted && f['username'].errors" class="invalid-feedback">
+                Username is required
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control" formControlName="password"
+                [class.is-invalid]="submitted && f['password'].errors" />
+              <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                Password is required
+              </div>
+            </div>
+
+            <button [disabled]="loading" class="btn btn-primary w-100">
+              <span *ngIf="loading" class="spinner-border spinner-border-sm mr-2"></span>
+              Login
+            </button>
+          </form>
+
+          <div class="text-center mt-3">
+            <p>Don't have account? <a routerLink="/auth/register">Register here</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
