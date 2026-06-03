@@ -63,14 +63,6 @@ frontend/src/app/
 
 ---
 
-## 📸 Скриншоты
-
-| Вход | Квиз | Прогресс |
-|------|------|----------|
-| ![login](screenshots/login.png) | ![quiz](screenshots/quiz.png) | ![progress](screenshots/progress.png) |
-
----
-
 ## 🔌 API endpoints (основные)
 
 | Метод | URL | Описание |
